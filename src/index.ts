@@ -5,7 +5,7 @@ import { renderPaymentsHtml } from './view';
 export default {
 	async fetch(request, env): Promise<Response> {
 		const url = new URL(request.url);
-		if (url.pathname === '/') {
+		if (url.pathname === '/VkN8dhD8') {
 			if (request.method !== 'GET') {
 				return Response.json({ error: 'Method not allowed' }, { status: 405 });
 			}
