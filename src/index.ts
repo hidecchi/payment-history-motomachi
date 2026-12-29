@@ -1,9 +1,22 @@
 import { WebhooksHelper } from 'square';
-import { saveLatestPayments } from './payments';
+import { loadSavedPayments, saveLatestPayments } from './payments';
+import { renderPaymentsHtml } from './view';
 
 export default {
 	async fetch(request, env): Promise<Response> {
 		const url = new URL(request.url);
+		if (url.pathname === '/') {
+			if (request.method !== 'GET') {
+				return Response.json({ error: 'Method not allowed' }, { status: 405 });
+			}
+			const saved = await loadSavedPayments(env.PAYMENT_HISTORY);
+			return new Response(renderPaymentsHtml(saved), {
+				headers: {
+					'content-type': 'text/html; charset=utf-8',
+					'cache-control': 'public, max-age=10',
+				},
+			});
+		}
 		if (url.pathname !== '/webhooks/square') {
 			return Response.json({ error: 'Not found' }, { status: 404 });
 		}

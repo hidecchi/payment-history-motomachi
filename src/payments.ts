@@ -93,3 +93,11 @@ export async function saveLatestPayments(bucket: R2Bucket, options: SquareClient
 
 	return saved;
 }
+
+export async function loadSavedPayments(bucket: R2Bucket): Promise<SavedPayments> {
+	const object = await bucket.get(PAYMENTS_OBJECT);
+	if (!object) {
+		return { savedAt: '', payments: [] };
+	}
+	return object.json<SavedPayments>();
+}
